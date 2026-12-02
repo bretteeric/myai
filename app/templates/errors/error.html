@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section error-section">
+  <div class="wrap">
+    <p class="error-code">{{ code }}</p>
+    <h1>{{ title }}</h1>
+    {% if detail %}<p class="page-lead">{{ detail }}</p>{% endif %}
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('pages.home') }}">回首頁</a>
+      <a class="btn btn-ghost" href="{{ url_for('pages.curriculum') }}">看課程規劃</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

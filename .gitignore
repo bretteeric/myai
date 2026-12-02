@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+build/
+dist/
+
+# 虛擬環境（含 .venv、venv、.venv.bak 等寫法）
+.venv
+.venv/
+venv/
+env/
+ENV/
+
+# 執行期資料：報名資料庫不進版控
+instance/
+instance/*.db
+instance/*.sqlite
+*.db
+*.sqlite3
+
+# 測試與工具快取
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# 環境變數（內含密鑰）
+.env
+.env.local
+
+# 編輯器 / 作業系統
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 交付產物
+myai.zip
+screens/*.png.tmp

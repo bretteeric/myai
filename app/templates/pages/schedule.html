@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Schedule</p>
+    <h1>{{ TOTAL_DAYS }} 天上課安排</h1>
+    <p class="page-lead">
+      共 {{ TOTAL_DAYS }} 個上課日、每日 {{ SITE.hours_per_day }} 小時（{{ SITE.am_session }}／{{ SITE.pm_session }}），
+      合計 {{ TOTAL_HOURS }} 小時。開課梯次與確切日期：{{ SITE.start_date }}（{{ SITE.start_date_note }}）。
+    </p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap">
+    <h2 class="mini-heading">模組時間軸</h2>
+    <div class="block-timeline">
+      {% for block in SCHEDULE_BLOCKS %}
+      <div class="timeline-block">
+        <span class="timeline-bar bar-{{ block.color }}" style="width: {{ (block.day_count / TOTAL_DAYS * 100)|round(2) }}%">
+          <span class="timeline-bar-label">M{{ block.no }}</span>
+        </span>
+        <div class="timeline-meta">
+          <strong>M{{ block.no }} {{ block.name }}</strong>
+          <span>{{ block.day_range }}　{{ block.day_count }} 天　{{ block.hours }} 小時</span>
+          <a href="{{ url_for('pages.curriculum') }}#{{ block.module_id }}">模組內容 →</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {% for week_no in range(1, 8) %}
+      {% set week_days = SCHEDULE_DAYS | selectattr('week', 'equalto', week_no) | list %}
+      {% if week_days %}
+      <section class="week-block">
+        <header class="week-head">
+          <h2>第 {{ week_no }} 週</h2>
+          <p>第 {{ week_days[0].day }}–{{ week_days[-1].day }} 天　共 {{ week_days|length }} 天　{{ week_days|length * SITE.hours_per_day }} 小時</p>
+        </header>
+        <div class="table-wrap">
+          <table class="data-table schedule-table">
+            <caption class="visually-hidden">第 {{ week_no }} 週逐日課程</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="col-day">天</th>
+                <th scope="col" class="col-module">模組</th>
+                <th scope="col">上午 {{ SITE.am_session }}</th>
+                <th scope="col">下午 {{ SITE.pm_session }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for day in week_days %}
+              <tr {% if day.milestone %}class="row-milestone"{% endif %}>
+                <th scope="row" class="col-day">D{{ day.day }}</th>
+                <td class="col-module">
+                  <span class="chip bar-{{ day.module_color }}">M{{ day.module_no }}</span>
+                  <span class="chip-note">{{ day.session_in_module }}/{{ day.sessions_in_module }}</span>
+                </td>
+                <td>{{ day.am }}</td>
+                <td>
+                  {{ day.pm }}
+                  {% if day.milestone %}<span class="milestone">★ {{ day.milestone }}</span>{% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      {% endif %}
+    {% endfor %}
+
+    <div class="total-strip">
+      <span class="total-label">全課程合計</span>
+      <span class="total-value">{{ TOTAL_DAYS }} 天 × {{ SITE.hours_per_day }} 小時 ＝ {{ TOTAL_HOURS }} 小時</span>
+    </div>
+    <p class="table-note">
+      ★ 為模組里程碑（成果驗收）。日期與國定假日調整依招生簡章公告。
+    </p>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>課程節奏緊湊，建議全程出席</h2>
+      <p>模組之間有依賴關係，缺席會影響後續專題。請假規則依主辦單位規定辦理。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary btn-lg" href="{{ url_for('pages.enroll') }}">線上報名</a>
+      <a class="btn btn-outline-light btn-lg" href="{{ url_for('pages.faq') }}">常見問題</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

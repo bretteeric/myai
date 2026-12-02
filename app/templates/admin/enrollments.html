@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}報名列表（後台）｜{{ SITE.title }}{% endblock %}
+
+{% block content %}
+<section class="section admin-section">
+  <div class="wrap">
+    <header class="admin-head">
+      <div>
+        <p class="eyebrow">Admin</p>
+        <h1>報名列表</h1>
+        <p class="page-lead">共 {{ total }} 筆報名資料（本頁顯示最近 {{ records|length }} 筆，上限 {{ limit }}）。</p>
+      </div>
+      <div class="admin-actions">
+        <a class="btn btn-ghost btn-sm"
+           href="{{ url_for('admin.enrollments_csv', token=admin_token) }}">下載 CSV</a>
+        <a class="btn btn-ghost btn-sm"
+           href="{{ url_for('admin.enrollments', token=admin_token, limit=1000) }}">顯示 1000 筆</a>
+      </div>
+    </header>
+
+    {% if records %}
+    <div class="table-wrap">
+      <table class="data-table admin-table">
+        <caption class="visually-hidden">報名資料列表</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="num">#</th>
+            <th scope="col">姓名</th>
+            <th scope="col">手機</th>
+            <th scope="col">Email</th>
+            <th scope="col">身分別</th>
+            <th scope="col">備註</th>
+            <th scope="col">報名時間</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for record in records %}
+          <tr>
+            <td class="num">{{ record.id }}</td>
+            <td>{{ record.name }}</td>
+            <td class="mono">{{ record.phone }}</td>
+            <td class="mono">{{ record.email }}</td>
+            <td>{{ background_labels.get(record.background, record.background) }}</td>
+            <td class="note-cell">{{ record.note or '—' }}</td>
+            <td class="mono">{{ record.created_at|tw_date }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="notice-card"><p>目前還沒有報名資料。</p></div>
+    {% endif %}
+
+    <p class="table-note">
+      時間欄位已轉為台北時間（Asia/Taipei）。資料來源：<code>instance/enrollments.db</code>。
+      此頁需要 <code>ADMIN_TOKEN</code>，於 URL 帶 <code>?token=</code> 或標頭 <code>X-Admin-Token</code>。
+    </p>
+  </div>
+</section>
+{% endblock %}

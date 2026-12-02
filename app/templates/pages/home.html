@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ SITE.org }}　{{ SITE.org_sub }}</p>
+      <h1>
+        AI 智慧應用<br>
+        <span class="grad">人才培訓班</span>
+      </h1>
+      <p class="hero-hours">
+        <span class="hours-num" data-total-hours="{{ TOTAL_HOURS }}">{{ TOTAL_HOURS }}</span>
+        <span class="hours-unit">小時</span>
+        <span class="hours-eq">＝ {{ TOTAL_DAYS }} 個上課日 × 每日 {{ SITE.hours_per_day }} 小時</span>
+      </p>
+      <p class="hero-lead">{{ SITE.lead }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="{{ url_for('pages.enroll') }}">線上報名</a>
+        <a class="btn btn-ghost btn-lg" href="{{ url_for('pages.curriculum') }}">看課程規劃</a>
+      </div>
+      <p class="hero-meta">
+        {{ SITE.session_note }}｜{{ SITE.location_name }}｜開課日期：{{ SITE.start_date }}
+      </p>
+    </div>
+
+    <aside class="hero-panel" aria-label="課程重點數字">
+      <div class="panel-row">
+        <span class="panel-num">{{ TOTAL_HOURS }}</span>
+        <span class="panel-label">總時數（小時）</span>
+      </div>
+      <div class="panel-row">
+        <span class="panel-num">{{ TOTAL_DAYS }}</span>
+        <span class="panel-label">上課日</span>
+      </div>
+      <div class="panel-row">
+        <span class="panel-num">{{ MODULES|length }}</span>
+        <span class="panel-label">學習模組</span>
+      </div>
+      <div class="panel-row">
+        <span class="panel-num">0</span>
+        <span class="panel-label">程式基礎要求</span>
+      </div>
+      <p class="panel-note">上午 {{ SITE.am_session }}　　下午 {{ SITE.pm_session }}</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="facts" role="list">
+      <div class="fact" role="listitem"><span class="fact-k">280 小時</span><span class="fact-v">完整養成，不是零散工作坊</span></div>
+      <div class="fact" role="listitem"><span class="fact-k">6 大模組</span><span class="fact-v">程式 → 資料 → ML → CV → LLM → 專題</span></div>
+      <div class="fact" role="listitem"><span class="fact-k">{{ SITE.location_address }}</span><span class="fact-v">臺南大學府城校區</span></div>
+      <div class="fact" role="listitem"><span class="fact-k">結訓成果</span><span class="fact-v">作品集＋專題發表＋就業媒合</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Why this program</p>
+      <h2>四個理由，讓 280 小時花得值得</h2>
+      <p class="section-lead">從零基礎到能把 AI 應用真的做出來，課程設計對應的是「拿得出去的成果」，而不是只聽懂名詞。</p>
+    </header>
+
+    <div class="card-grid card-grid-4">
+      {% for item in HIGHLIGHTS %}
+      <article class="card feature-card">
+        <span class="feature-icon" aria-hidden="true">
+          {% if item.icon == 'hours' %}
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          {% elif item.icon == 'zero' %}
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V7a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v10"/><path d="M8 15h8"/></svg>
+          {% elif item.icon == 'project' %}
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="4.5" width="17" height="13" rx="2"/><path d="M8 21h8M12 17.5V21M7.5 9h4M7.5 12.5h7"/></svg>
+          {% else %}
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17l5-5 3.5 3.5L20 8"/><path d="M20 8h-4M20 8v4"/><path d="M4 21h16"/></svg>
+          {% endif %}
+        </span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.desc }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Curriculum map</p>
+      <h2>六大模組，時數加總 {{ TOTAL_HOURS }} 小時</h2>
+      <p class="section-lead">每個模組都以可交付的產出收尾，後面的模組會一直用到前面的成果。</p>
+    </header>
+
+    <ul class="module-bars">
+      {% for module in MODULES %}
+      <li class="module-bar-row">
+        <a class="module-bar-head" href="{{ url_for('pages.curriculum') }}#{{ module.id }}">
+          <span class="module-no">M{{ module.no }}</span>
+          <span class="module-name">{{ module.name }}</span>
+          <span class="module-hours">{{ module.hours }}h</span>
+        </a>
+        <div class="bar-track" role="img" aria-label="{{ module.name }} {{ module.hours }} 小時">
+          <span class="bar-fill bar-{{ module.color }}" style="width: {{ module.width_percent }}%"></span>
+        </div>
+        <p class="module-summary">{{ module.summary }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div class="total-strip">
+      <span class="total-label">六大模組合計</span>
+      <span class="total-value">{{ MODULES|sum(attribute='hours') }} 小時</span>
+      <span class="total-check">
+        {% if MODULES|sum(attribute='hours') == 280 %}<span class="ok">✓ 與 35 天 × 8 小時一致</span>{% endif %}
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="split-main">
+      <header class="section-head section-head-left">
+        <p class="eyebrow">Daily rhythm</p>
+        <h2>一天 8 小時怎麼用</h2>
+        <p class="section-lead">上午建立觀念與示範，下午實作與驗收，每天都有當日產出。</p>
+      </header>
+      <ol class="timeline">
+        <li>
+          <span class="time">09:00–10:30</span>
+          <div><strong>觀念與示範</strong><p>講師帶範例、說明背後的原理與常見誤區。</p></div>
+        </li>
+        <li>
+          <span class="time">10:30–12:00</span>
+          <div><strong>引導實作</strong><p>跟著做一次，把觀念變成手上的程式碼。</p></div>
+        </li>
+        <li>
+          <span class="time">13:00–15:30</span>
+          <div><strong>任務演練</strong><p>以真實資料集的任務導向練習，講師與助教巡場。</p></div>
+        </li>
+        <li>
+          <span class="time">15:30–17:00</span>
+          <div><strong>檢討與里程碑</strong><p>共同檢視成果、code review，並收斂成可放進作品集的版本。</p></div>
+        </li>
+      </ol>
+    </div>
+    <aside class="split-side card note-card">
+      <h3>誰適合來</h3>
+      <ul class="check-list">
+        {% for item in AUDIENCE %}
+        <li><strong>{{ item.title }}</strong><span>{{ item.desc }}</span></li>
+        {% endfor %}
+      </ul>
+      <a class="link-arrow" href="{{ url_for('pages.admission') }}">看完整招生資訊 →</a>
+    </aside>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>下一步：確認梯次，把 280 小時排進行事曆</h2>
+      <p>開課日期、學費與名額依招生簡章公告；先填報名表，主辦單位會與你聯繫。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary btn-lg" href="{{ url_for('pages.enroll') }}">線上報名</a>
+      <a class="btn btn-outline-light btn-lg" href="{{ url_for('pages.faq') }}">常見問題</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

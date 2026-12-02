@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Curriculum</p>
+    <h1>課程規劃：六大模組，總計 {{ TOTAL_HOURS }} 小時</h1>
+    <p class="page-lead">
+      {{ TOTAL_DAYS }} 個上課日 × 每日 {{ SITE.hours_per_day }} 小時 ＝ {{ TOTAL_HOURS }} 小時。
+      下方時數由課程資料即時加總，任何一個模組時數異動，合計會跟著變。
+    </p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="summary-card">
+      <div class="summary-math">
+        <div class="math-item">
+          <span class="math-num">{{ TOTAL_DAYS }}</span>
+          <span class="math-label">上課日</span>
+        </div>
+        <span class="math-op">×</span>
+        <div class="math-item">
+          <span class="math-num">{{ SITE.hours_per_day }}</span>
+          <span class="math-label">小時／日</span>
+        </div>
+        <span class="math-op">＝</span>
+        <div class="math-item math-item-accent">
+          <span class="math-num">{{ TOTAL_HOURS }}</span>
+          <span class="math-label">總時數</span>
+        </div>
+      </div>
+      <div class="summary-check">
+        {% set total = MODULES|sum(attribute='hours') %}
+        <p class="check-line {% if total == TOTAL_HOURS %}is-ok{% else %}is-bad{% endif %}">
+          {% if total == TOTAL_HOURS %}✓{% else %}✗{% endif %}
+          六大模組時數加總 = <strong>{{ total }}</strong> 小時
+          {% if total == TOTAL_HOURS %}（與 {{ TOTAL_DAYS }} × {{ SITE.hours_per_day }} 一致）{% endif %}
+        </p>
+        <p class="check-note">測試會驗證這個加總等於 {{ TOTAL_HOURS }}，避免文案與時數表不同步。</p>
+      </div>
+    </div>
+
+    <div class="stacked-bar" role="img" aria-label="六大模組時數佔比">
+      {% for module in MODULES %}
+      <span class="stack-seg bar-{{ module.color }}" style="width: {{ module.share_percent }}%"
+            title="{{ module.name }} {{ module.hours }} 小時（{{ module.share_percent }}%）"></span>
+      {% endfor %}
+    </div>
+    <ul class="legend">
+      {% for module in MODULES %}
+      <li><span class="dot bar-{{ module.color }}"></span>M{{ module.no }} {{ module.hours }}h（{{ module.share_percent }}%）</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="module-list">
+      {% for module in MODULES %}
+      <article class="module-card" id="{{ module.id }}">
+        <div class="module-card-head">
+          <div class="module-id">
+            <span class="module-badge bar-{{ module.color }}">M{{ module.no }}</span>
+            <div>
+              <h2>{{ module.name }}</h2>
+              <p class="module-sub">{{ module.summary }}</p>
+            </div>
+          </div>
+          <div class="module-hours-box">
+            <span class="hours-num">{{ module.hours }}</span>
+            <span class="hours-unit">小時</span>
+            <span class="hours-days">＝ {{ (module.hours / SITE.hours_per_day)|round|int }} 天</span>
+          </div>
+        </div>
+
+        <div class="bar-track bar-track-lg">
+          <span class="bar-fill bar-{{ module.color }}" style="width: {{ module.width_percent }}%"></span>
+        </div>
+
+        <div class="module-body">
+          <div class="module-topics">
+            <h3 class="mini-title">課程主題</h3>
+            <ul class="topic-list">
+              {% for topic in module.topics %}
+              <li>{{ topic }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="module-side">
+            <h3 class="mini-title">模組產出</h3>
+            <p class="outcome">{{ module.outcome }}</p>
+            <ul class="artifact-list">
+              {% for artifact in module.artifacts %}
+              <li>{{ artifact }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Hours table</p>
+      <h2>時數總表</h2>
+    </header>
+    <div class="table-wrap">
+      <table class="data-table">
+        <caption class="visually-hidden">六大模組時數與佔比</caption>
+        <thead>
+          <tr>
+            <th scope="col">模組</th>
+            <th scope="col">名稱</th>
+            <th scope="col" class="num">時數</th>
+            <th scope="col" class="num">天數</th>
+            <th scope="col" class="num">佔比</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for module in MODULES %}
+          <tr>
+            <th scope="row">M{{ module.no }}</th>
+            <td>{{ module.name }}</td>
+            <td class="num">{{ module.hours }}</td>
+            <td class="num">{{ (module.hours / SITE.hours_per_day)|round|int }}</td>
+            <td class="num">{{ module.share_percent }}%</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colspan="2">合計</th>
+            <td class="num total-cell">{{ MODULES|sum(attribute='hours') }}</td>
+            <td class="num total-cell">{{ TOTAL_DAYS }}</td>
+            <td class="num total-cell">100%</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="table-note">時數與天數由 <code>app/content.py</code> 計算，模板不寫死數字。</p>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>想確認梯次與報名方式？</h2>
+      <p>開課日期、學費與名額依招生簡章公告，先填表由主辦單位與你聯繫。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary btn-lg" href="{{ url_for('pages.enroll') }}">線上報名</a>
+      <a class="btn btn-outline-light btn-lg" href="{{ url_for('pages.schedule') }}">看 35 天安排</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

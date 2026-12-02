@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Admission</p>
+    <h1>招生資訊</h1>
+    <p class="page-lead">
+      AI 智慧應用人才培訓班共 {{ TOTAL_HOURS }} 小時，{{ TOTAL_DAYS }} 個上課日。
+      下方為招生對象、報名條件、上課地點與流程；費用、日期與名額等資訊依招生簡章公告。
+    </p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="info-label">總時數</span>
+        <span class="info-value">{{ TOTAL_HOURS }} 小時</span>
+        <span class="info-sub">{{ TOTAL_DAYS }} 天 × 每日 {{ SITE.hours_per_day }} 小時</span>
+      </div>
+      <div class="info-card">
+        <span class="info-label">上課時間</span>
+        <span class="info-value">{{ SITE.am_session }}</span>
+        <span class="info-sub">下午 {{ SITE.pm_session }}</span>
+      </div>
+      <div class="info-card">
+        <span class="info-label">開課日期</span>
+        <span class="info-value">{{ SITE.start_date }}</span>
+        <span class="info-sub">{{ SITE.start_date_note }}</span>
+      </div>
+      <div class="info-card">
+        <span class="info-label">學費</span>
+        <span class="info-value">{{ SITE.tuition }}</span>
+        <span class="info-sub">{{ SITE.tuition_note }}</span>
+      </div>
+      <div class="info-card">
+        <span class="info-label">名額</span>
+        <span class="info-value">{{ SITE.capacity }}</span>
+        <span class="info-sub">{{ SITE.capacity_note }}</span>
+      </div>
+      <div class="info-card">
+        <span class="info-label">補助</span>
+        <span class="info-value">{{ SITE.subsidy }}</span>
+        <span class="info-sub">{{ SITE.subsidy_note }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="split-main">
+      <header class="section-head section-head-left">
+        <p class="eyebrow">Who can join</p>
+        <h2>招生對象</h2>
+      </header>
+      <div class="audience-list">
+        {% for item in AUDIENCE %}
+        <div class="audience-item">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.desc }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <header class="section-head section-head-left">
+        <p class="eyebrow">Requirements</p>
+        <h2>報名條件與設備</h2>
+      </header>
+      <ul class="check-list check-list-block">
+        {% for item in REQUIREMENTS %}
+        <li><span class="tick" aria-hidden="true">✓</span>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <aside class="split-side">
+      <div class="card note-card">
+        <h3>上課地點</h3>
+        <p class="place-name">{{ SITE.location_name }}</p>
+        <p class="place-addr">{{ SITE.location_address }}</p>
+        <p class="place-hint">教室位置、交通與停車資訊於錄取通知中說明。</p>
+      </div>
+      <div class="card note-card">
+        <h3>洽詢窗口</h3>
+        <p>電話：{{ SITE.contact.phone }}</p>
+        <p>Email：{{ SITE.contact.email }}</p>
+        <p>服務時段：{{ SITE.contact.office_hours }}</p>
+        <p class="place-hint">{{ SITE.contact.note }}</p>
+      </div>
+      <div class="card note-card">
+        <h3>結訓</h3>
+        <p>{{ SITE.certificate }}</p>
+        <p class="place-hint">完成專題發表者另有公開發表紀錄，可放入作品集。</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">How to apply</p>
+      <h2>報名流程</h2>
+      <p class="section-lead">線上填表 → 資料確認 → 資格審核 → 繳費報到。每一步都會有通知或聯繫。</p>
+    </header>
+    <ol class="step-list">
+      {% for step in ADMISSION_PROCESS %}
+      <li>
+        <span class="step-no">{{ step.step }}</span>
+        <div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.desc }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+
+    <div class="notice-card">
+      <h3>重要提醒</h3>
+      <ul class="plain-list">
+        {% for note in ADMISSION_NOTES %}
+        <li>{{ note }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>填寫線上報名，保留諮詢名額</h2>
+      <p>送出後由主辦單位與你聯繫，確認梯次與後續流程。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary btn-lg" href="{{ url_for('pages.enroll') }}">線上報名</a>
+      <a class="btn btn-outline-light btn-lg" href="{{ url_for('pages.faq') }}">常見問題</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

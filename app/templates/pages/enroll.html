@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Enroll</p>
+    <h1>線上報名</h1>
+    <p class="page-lead">
+      填寫以下資料，主辦單位將與你聯繫確認梯次與後續流程。
+      送出即表示你同意本表單資料僅用於本課程報名與聯絡。
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap form-layout">
+    <form class="enroll-form card" id="enrollForm" method="post" action="{{ url_for('enroll_api.create_enrollment') }}" novalidate>
+      <div class="form-head">
+        <h2>報名資料</h2>
+        <p>欄位標示 <span class="req">*</span> 者為必填。</p>
+      </div>
+
+      <div class="field">
+        <label for="name">姓名 <span class="req">*</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="40" required
+               aria-describedby="name-help">
+        <p class="field-help" id="name-help">請填本名，2–40 個字。</p>
+        <p class="field-error" data-error-for="name" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="phone">手機號碼 <span class="req">*</span></label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="numeric"
+               maxlength="16" placeholder="09xxxxxxxx" required aria-describedby="phone-help">
+        <p class="field-help" id="phone-help">09 開頭的 10 碼台灣手機號碼。</p>
+        <p class="field-error" data-error-for="phone" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="email">電子郵件 <span class="req">*</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" maxlength="120" required
+               placeholder="you@example.com">
+        <p class="field-error" data-error-for="email" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="background">目前身分</label>
+        <select id="background" name="background">
+          {% for value, label in background_choices %}
+          <option value="{{ value }}" {% if loop.last %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        <p class="field-error" data-error-for="background" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="note">想先了解的事（選填）</label>
+        <textarea id="note" name="note" rows="4" maxlength="500"
+                  placeholder="例如：想轉職到資料分析、平日晚上能否補課、是否需要自備 GPU 等。"></textarea>
+        <p class="field-help"><span id="noteCount">0</span>/500 字</p>
+        <p class="field-error" data-error-for="note" hidden></p>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">送出報名</button>
+        <p class="form-hint">送出後請留意手機與 Email，主辦單位將與你聯繫。</p>
+      </div>
+
+      <div class="form-alert" id="formAlert" role="status" aria-live="polite" hidden></div>
+    </form>
+
+    <aside class="form-side">
+      <div class="card note-card">
+        <h3>課程重點</h3>
+        <ul class="plain-list">
+          <li>總時數 {{ TOTAL_HOURS }} 小時（{{ TOTAL_DAYS }} 天 × {{ SITE.hours_per_day }} 小時）</li>
+          <li>{{ SITE.am_session }}／{{ SITE.pm_session }}</li>
+          <li>零基礎可入門，需自備筆電</li>
+          <li>結訓：作品集＋專題發表＋就業媒合</li>
+        </ul>
+      </div>
+      <div class="card note-card">
+        <h3>地點</h3>
+        <p>{{ SITE.location_name }}</p>
+        <p class="place-addr">{{ SITE.location_address }}</p>
+      </div>
+      <div class="card note-card">
+        <h3>需要協助？</h3>
+        <p>電話：{{ SITE.contact.phone }}</p>
+        <p>Email：{{ SITE.contact.email }}</p>
+        <p class="place-hint">{{ SITE.contact.note }}</p>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Faculty</p>
+    <h1>師資陣容</h1>
+    <p class="page-lead">
+      學界師資負責方法與原理，業界講師負責實作、部署與就業輔導。
+      本頁以職稱與專長描述呈現，不列個人姓名。
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="card-grid card-grid-3">
+      {% for teacher in FACULTY %}
+      <article class="card faculty-card">
+        <div class="faculty-top">
+          <span class="faculty-avatar" aria-hidden="true">{{ teacher.role[0] }}</span>
+          <div>
+            <p class="faculty-role">{{ teacher.role }}</p>
+            <h2 class="faculty-field">{{ teacher.field }}</h2>
+          </div>
+        </div>
+        <p class="faculty-desc">{{ teacher.desc }}</p>
+        <ul class="tag-list">
+          {% for tag in teacher.tags %}<li>{{ tag }}</li>{% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="notice-card">
+      <h3>師資名單說明</h3>
+      <p>{{ FACULTY_NOTE }}</p>
+      <p class="notice-hint">
+        本頁刻意不放未經確認的姓名與學經歷，避免與招生簡章不一致。
+        需要完整師資資料請洽主辦單位。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Teaching model</p>
+      <h2>教學模式</h2>
+    </header>
+    <div class="card-grid card-grid-3">
+      <div class="card">
+        <h3>雙師資：理論 × 實務</h3>
+        <p>學界師資建立方法論與數學直覺，業界講師帶入實際專案流程、程式碼審查與部署經驗。</p>
+      </div>
+      <div class="card">
+        <h3>小班實作與助教巡場</h3>
+        <p>下午實作時段由講師與助教巡場除錯，避免學員卡在環境問題而跟不上進度。</p>
+      </div>
+      <div class="card">
+        <h3>以產出驗收</h3>
+        <p>每個模組都有明確產出與檢核點，不靠考試分數，而靠能不能把東西做出來。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>想了解授課師資與梯次安排？</h2>
+      <p>完整師資名單依招生簡章公告，歡迎先填表由主辦單位聯繫說明。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary btn-lg" href="{{ url_for('pages.enroll') }}">線上報名</a>
+      <a class="btn btn-outline-light btn-lg" href="{{ url_for('pages.curriculum') }}">看課程規劃</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

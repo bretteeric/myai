@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h1>常見問題</h1>
+    <p class="page-lead">關於時數、費用、開課時間、設備與結訓的常見疑問。找不到答案請直接填表洽詢。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap faq-wrap">
+    {% for item in FAQ %}
+    <details class="faq-item" {% if loop.first %}open{% endif %}>
+      <summary>
+        <span class="faq-q">{{ item.q }}</span>
+        <span class="faq-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="faq-a"><p>{{ item.a }}</p></div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="notice-card notice-inline">
+      <div>
+        <h3>還有其他問題？</h3>
+        <p>學費、開課日期、名額與補助資格依招生簡章公告，直接洽詢最快。</p>
+      </div>
+      <a class="btn btn-primary" href="{{ url_for('pages.enroll') }}">前往報名表單</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
